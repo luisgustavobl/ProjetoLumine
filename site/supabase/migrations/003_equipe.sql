@@ -8,8 +8,6 @@ create table if not exists equipe (
   user_id          uuid primary key references auth.users(id) on delete cascade,
   nome             text not null,
   usuario          text not null unique,          -- login curto (ex.: "gleicy") ou e-mail
-  admin            boolean not null default false, -- pode criar/alterar/remover usuários
-  profissional_id  text references profissionais(id) on delete set null,
   criado_em        timestamptz not null default now()
 );
 
@@ -18,11 +16,6 @@ create table if not exists equipe (
 create or replace function eh_equipe() returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from equipe where user_id = auth.uid());
-$$;
-
-create or replace function eh_admin() returns boolean
-language sql stable security definer set search_path = public as $$
-  select exists (select 1 from equipe where user_id = auth.uid() and admin);
 $$;
 
 -- Só a equipe pode alterar o conteúdo (uma regra por tabela).
@@ -42,12 +35,11 @@ create policy equipe_tudo on itens_preco for all to authenticated using (eh_equi
 drop policy if exists equipe_tudo on fotos;
 create policy equipe_tudo on fotos for all to authenticated using (eh_equipe()) with check (eh_equipe());
 
--- A equipe se vê; só admin altera (o painel usa a chave secreta para criar contas).
+-- A equipe só LÊ esta tabela. Ninguém altera pelo site: as contas são criadas
+-- e removidas pelo terminal (npm run usuarios), que usa a chave secreta.
 alter table equipe enable row level security;
 drop policy if exists equipe_le on equipe;
 create policy equipe_le on equipe for select to authenticated using (eh_equipe());
-drop policy if exists admin_altera on equipe;
-create policy admin_altera on equipe for all to authenticated using (eh_admin()) with check (eh_admin());
 
 -- Fotos no Storage: só a equipe envia/apaga.
 drop policy if exists "fotos_equipe_escreve" on storage.objects;

@@ -24,7 +24,7 @@ Um site responsivo que apresente a equipe e os trabalhos, mostre as tabelas de p
 - **Abertura** com esteira de fotos do espaço.
 - **Serviços:** ao tocar em um serviço abre a **tabela de preços** daquela área (fixo, "a partir de", faixa ou sob consulta), com botão para já agendar.
 - **Profissionais:** card de cada uma com foto, especialidade, formação, Instagram e WhatsApp.
-- **Galeria** com filtros (makes, unhas, tattoo, espaço).
+- **Galeria** com filtros por profissional e do espaço (criados automaticamente a partir das profissionais cadastradas).
 - **Depoimentos** reais do Google.
 - **Contato:** endereço, mapa, WhatsApp por área e **formulário de agendamento**: a cliente escolhe serviço, profissional, data e horário, o site monta a mensagem e abre o WhatsApp **da profissional** (número cadastrado no painel). Nada é gravado.
 - **Tema automático:** *Noir & dourado* no modo escuro e *Pérola* no modo claro, conforme o sistema do visitante.
@@ -95,7 +95,7 @@ Só quem tem o `.env.local` (com a chave secreta) gerencia as contas:
 
 ```bash
 npm run usuarios -- listar
-npm run usuarios -- criar <usuario> "<Nome>" [profissional]
+npm run usuarios -- criar <usuario> "<Nome>"
 npm run usuarios -- senha <usuario>
 npm run usuarios -- remover <usuario>
 ```

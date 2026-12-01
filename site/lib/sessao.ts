@@ -6,7 +6,7 @@ import { clienteAdmin } from "./supabase";
 
 export { loginParaEmail } from "./credenciais";
 
-export type Membro = { userId: string; nome: string; usuario: string; admin: boolean; profissionalId: string | null };
+export type Membro = { userId: string; nome: string; usuario: string };
 
 /**
  * Cliente do Supabase com a sessão da pessoa logada (cookies).
@@ -35,7 +35,7 @@ export async function membroAtual(): Promise<Membro | null> {
   if (!auth.user) return null;
   const { data } = await db.from("equipe").select("*").eq("user_id", auth.user.id).maybeSingle();
   if (!data) return null;
-  return { userId: data.user_id, nome: data.nome, usuario: data.usuario, admin: data.admin, profissionalId: data.profissional_id };
+  return { userId: data.user_id, nome: data.nome, usuario: data.usuario };
 }
 
 /** Use no topo de páginas e ações do painel: sem login válido, manda para a tela de entrada. */

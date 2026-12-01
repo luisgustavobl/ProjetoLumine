@@ -5,28 +5,26 @@ import type { FotoGaleria } from "@/lib/tipos";
 import { atributosFoto } from "@/lib/util";
 import Lightbox from "./Lightbox";
 
-type Filtro = { id: string; rotulo: string; categorias: string[] | null };
-
-const FILTROS: Filtro[] = [
-  { id: "todos", rotulo: "Tudo", categorias: null },
-  { id: "makes", rotulo: "Makes & penteados", categorias: ["gleicy"] },
-  { id: "unhas", rotulo: "Unhas", categorias: ["evelyne", "kamila"] },
-  { id: "tattoo", rotulo: "Tattoo", categorias: ["ganesha"] },
-  { id: "espaco", rotulo: "Espaço", categorias: ["geral"] },
-];
+type Pessoa = { id: string; nome: string };
 
 const FOTOS_FECHADA = 12; // quantas fotos aparecem antes de "Ver todas"
 
 // Mosaico com filtros. Fechado, mostra as primeiras fotos com degradê e o botão "Ver todas".
-export default function Galeria({ fotos }: { fotos: FotoGaleria[] }) {
+// Os filtros são montados a partir das profissionais: quem for cadastrada no painel ganha um botão.
+export default function Galeria({ fotos, profissionais }: { fotos: FotoGaleria[]; profissionais: Pessoa[] }) {
   const [filtro, setFiltro] = useState("todos");
   const [expandida, setExpandida] = useState(false);
   const [aberta, setAberta] = useState<number | null>(null);
 
-  const lista = useMemo(() => {
-    const cats = FILTROS.find((f) => f.id === filtro)?.categorias;
-    return cats ? fotos.filter((f) => cats.includes(f.categoria)) : fotos;
-  }, [filtro, fotos]);
+  // "Tudo", um botão por profissional que tem foto na galeria (primeiro nome) e "Espaço".
+  const filtros = [
+    { id: "todos", rotulo: "Tudo" },
+    ...profissionais.filter((p) => fotos.some((f) => f.categoria === p.id)).map((p) => ({ id: p.id, rotulo: p.nome.split(" ")[0] })),
+    { id: "geral", rotulo: "Espaço" },
+  ];
+
+  // A categoria de cada foto é o id da profissional ou "geral" (fotos do espaço).
+  const lista = useMemo(() => (filtro === "todos" ? fotos : fotos.filter((f) => f.categoria === filtro)), [filtro, fotos]);
 
   const temMais = lista.length > FOTOS_FECHADA;
   const visiveis = expandida ? lista : lista.slice(0, FOTOS_FECHADA);
@@ -39,7 +37,7 @@ export default function Galeria({ fotos }: { fotos: FotoGaleria[] }) {
   return (
     <>
       <div className="chips" role="group" aria-label="Filtrar galeria">
-        {FILTROS.map((f) => (
+        {filtros.map((f) => (
           <button key={f.id} className="chip" type="button" aria-pressed={filtro === f.id} onClick={() => escolher(f.id)}>
             {f.rotulo}
           </button>

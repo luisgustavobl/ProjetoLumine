@@ -81,7 +81,7 @@ export default async function Home() {
               <p className="sobre">Portfólio</p>
               <h2>Galeria</h2>
             </div>
-            <Galeria fotos={galeria} />
+            <Galeria fotos={galeria} profissionais={profissionais.map((p) => ({ id: p.id, nome: p.nome }))} />
           </div>
         </section>
 

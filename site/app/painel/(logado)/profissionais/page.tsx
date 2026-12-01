@@ -72,7 +72,7 @@ export default async function Profissionais() {
       <header className="p-cab">
         <h1>Profissionais</h1>
         <p className="nota">
-          O número de <strong>WhatsApp</strong> de cada profissional, é número do qual o cliente será redirecionado ao clicar em Agendar Serviço no site.
+          O número de <strong>WhatsApp</strong> de cada profissional é o número para o qual o cliente será levado ao clicar em Agendar Serviço no site.
         </p>
         <BotaoModal
           rotuloBotao="+ Cadastrar profissional"
