@@ -1,3 +1,6 @@
+// Configuração da conexão com o Supabase.
+// Gerencia o acesso público e administrativo ao banco de dados.
+
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 
