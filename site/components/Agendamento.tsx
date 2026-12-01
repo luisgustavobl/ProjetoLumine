@@ -10,7 +10,7 @@ import { EVENTO_AGENDAR, linkWhatsapp, type DetalheAgendar } from "@/lib/util";
 type Props = { servicos: Servico[]; profissionais: Profissional[] };
 
 // Pedido de agendamento por WhatsApp: a cliente preenche, o site monta a mensagem e
-// abre a conversa com a profissional. Nada é gravado (veja lib/recursos.ts).
+// abre a conversa com a profissional. Nada é gravado.
 export default function Agendamento({ servicos, profissionais }: Props) {
   const [nome, setNome] = useState("");
   const [servico, setServico] = useState("");

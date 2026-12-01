@@ -30,14 +30,6 @@ const paraFoto = (f: LinhaFoto): Foto => ({
 });
 const numero = (v: string | null) => (v == null ? null : Number(v)); // numeric chega como texto
 
-/** Intercala as categorias da galeria para não ficarem todas as fotos de uma pessoa juntas. */
-function misturar<T>(lista: T[]): T[] {
-  return lista
-    .map((item, i) => ({ item, chave: (i * 7) % lista.length }))
-    .sort((a, b) => a.chave - b.chave)
-    .map((x) => x.item);
-}
-
 async function carregarDoBanco(): Promise<DadosSite> {
   const db = clientePublico();
   const [profs, servs, tabs, espaco] = await Promise.all([
@@ -68,10 +60,11 @@ async function carregarDoBanco(): Promise<DadosSite> {
     })),
   }));
   const fotosEspaco = espaco.data as LinhaFoto[];
-  const galeria: FotoGaleria[] = misturar([
+  // Galeria: fotos de cada profissional (na ordem do painel) e depois as do espaço.
+  const galeria: FotoGaleria[] = [
     ...linhasProf.flatMap((p) => p.fotos.filter((f) => f.na_galeria).map((f) => ({ ...paraFoto(f), categoria: p.id }))),
     ...fotosEspaco.filter((f) => f.na_galeria).map((f) => ({ ...paraFoto(f), categoria: "geral" })),
-  ]);
+  ];
   const fotosAbertura = [...linhasProf.flatMap((p) => p.fotos), ...fotosEspaco].filter((f) => f.na_abertura).map(paraFoto);
 
   return { profissionais, servicos, tabelas, fotosAbertura, galeria, origem: "banco" };
@@ -100,10 +93,10 @@ function carregarReserva(): DadosSite {
     })),
   }));
   const espaco = conteudo.fotosGerais.map(foto);
-  const galeria = misturar<FotoGaleria>([
+  const galeria: FotoGaleria[] = [
     ...profissionais.flatMap((p) => p.fotos.map((f) => ({ ...f, categoria: p.id }))),
     ...espaco.map((f) => ({ ...f, categoria: "geral" })),
-  ]);
+  ];
   return { profissionais, servicos, tabelas, fotosAbertura: espaco, galeria, origem: "reserva" };
 }
 

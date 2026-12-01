@@ -62,10 +62,3 @@ export type DadosSite = {
   galeria: FotoGaleria[];
   origem: "banco" | "reserva"; // "reserva" = banco indisponível, usando content.ts
 };
-
-/** Intervalo indisponível de um dia (pedido confirmado ou bloqueio). */
-export type Ocupacao = {
-  profissionalId: string | null; // null = vale para todas
-  inicio: string | null; // "HH:MM"; null = dia inteiro
-  fim: string | null;
-};

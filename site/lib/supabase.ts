@@ -20,8 +20,8 @@ export function clientePublico() {
 }
 
 /**
- * Cliente com a chave secreta: ignora RLS. Usado só em rotas de API que já
- * validaram tudo (ex.: gravar um pedido) e nunca enviado ao navegador.
+ * Cliente com a chave secreta: ignora RLS. Usado só no servidor, em consultas
+ * que não dependem de login (ex.: contar a equipe na tela de entrada). Nunca vai ao navegador.
  */
 export function clienteAdmin() {
   return createClient(variavel("NEXT_PUBLIC_SUPABASE_URL"), variavel("SUPABASE_SECRET_KEY"), {

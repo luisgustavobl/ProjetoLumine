@@ -14,7 +14,7 @@ O espaço não tinha um canal digital próprio: portfólio espalhado no Instagra
 
 ## Objetivo
 
-Um site responsivo que apresente a equipe e os trabalhos, mostre as tabelas de preços e receba pedidos de agendamento. E um painel onde as próprias profissionais mantêm agenda, preços e fotos atualizados, sem depender de programador.
+Um site responsivo que apresente a equipe e os trabalhos, mostre as tabelas de preços e receba pedidos de agendamento. E um painel onde as próprias profissionais mantêm preços, fotos e perfis atualizados, sem depender de programador.
 
 ---
 
@@ -34,9 +34,8 @@ Um site responsivo que apresente a equipe e os trabalhos, mostre as tabelas de p
 - **Segurança (RLS):** o visitante só lê o conteúdo público; só a equipe logada altera.
 - **Storage:** fotos enviadas pelo painel ficam no Supabase Storage.
 
-#### Agendamento online (pronto, mas desligado)
-Também existe um agendamento completo, **desligado** em [`site/lib/recursos.ts`](./site/lib/recursos.ts) (`AGENDAMENTO_ONLINE = false`) porque as profissionais já usam o MinhaAgenda e duas agendas gerariam conflito. Ligado, ele oferece:
-pedido gravado no banco com código, `POST /api/pedidos` e `GET /api/horarios`, horários ocupados escondidos no site, Agenda e Bloqueios no painel, anti-spam e LGPD completa (consentimento e exclusão automática com `pg_cron`).
+#### Agendamento online (guardado no branch `agendamento-online`)
+Uma versão com pedidos gravados no banco e telas Agenda e Bloqueios no painel foi feita, mas não é usada: as profissionais já usam o MinhaAgenda e duas agendas gerariam conflito. O código está no branch `agendamento-online`, fora da `main`.
 
 ### Painel da equipe (`/painel`)
 - **Login** com usuário e senha. As contas são criadas pelo responsável pelo site (`npm run usuarios`, veja abaixo); não existe cadastro aberto.
@@ -111,22 +110,19 @@ site/
 │   ├── layout.tsx        # fontes, metadados e cor do tema
 │   ├── page.tsx          # página única (seções)
 │   └── globals.css       # estilos e tokens Noir/Pérola
-├── app/api/              # pedidos (POST) e horarios (GET)
-├── app/painel/           # painel da equipe (login, agenda, bloqueios, preços, fotos…)
+├── app/painel/           # painel da equipe (login, preços, profissionais, fotos)
 ├── middleware.ts         # protege /painel e renova o login
 ├── app/privacidade/      # aviso de privacidade (LGPD)
 ├── components/           # Navbar, Servicos (tabela de preços), Profissionais, Carrossel,
 │                         # Galeria, Lightbox, Depoimentos, Agendamento, Modal, Logo
 ├── lib/
 │   ├── dados.ts          # lê o conteúdo do banco (com reserva estática)
-│   ├── agenda.ts         # regras de horário, compartilhadas por formulário e API
-│   ├── validacao.ts      # validação do pedido
-│   ├── ocupacoes.ts      # horários ocupados no banco
+│   ├── agenda.ts         # regras de data e horário do formulário
+│   ├── validacao.ts      # validação do WhatsApp cadastrado no painel
 │   ├── supabase.ts       # clientes do banco (só no servidor)
 │   └── util.ts           # imagens, preços, link do WhatsApp
 ├── scripts/migrar.ts     # aplica migrações e carga inicial
 ├── scripts/usuarios.ts   # cria/lista/remove contas do painel e troca senhas
-├── lib/recursos.ts       # liga/desliga o agendamento online
 ├── supabase/migrations/  # estrutura do banco (SQL)
 ├── content.ts            # conteúdo inicial: profissionais, serviços, preços, fotos
 └── public/img/           # fotos em WebP (480 e 960 px)

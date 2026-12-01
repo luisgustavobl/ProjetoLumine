@@ -1,8 +1,6 @@
 import { funcionamento } from "@/content";
-import type { Ocupacao } from "./tipos";
 
-// Regras de agenda compartilhadas pelo formulário (navegador) e pela API (servidor),
-// para que os dois lados validem exatamente da mesma forma.
+// Regras de data e horário usadas pelo formulário de agendamento.
 
 const FUSO = "America/Fortaleza";
 
@@ -34,19 +32,3 @@ export function horariosDoDia(dataIso: string): string[] {
   for (let h = funcionamento.primeiraHora; h <= funcionamento.ultimaHora; h++) horas.push(`${String(h).padStart(2, "0")}:00`);
   return horas;
 }
-
-const sobrepoe = (hora: string, o: Ocupacao) => o.inicio === null || (o.inicio <= hora && hora < (o.fim ?? "24:00"));
-
-/**
- * Um horário está ocupado se TODAS as candidatas estão indisponíveis nele.
- * Candidatas = a profissional escolhida ou, em "sem preferência", todas que atendem o serviço.
- * Uma ocupação sem profissional (ex.: feriado) vale para todas.
- */
-export function horarioOcupado(hora: string, candidatas: string[], ocupacoes: Ocupacao[]): boolean {
-  const afeta = (o: Ocupacao, prof: string | null) => (o.profissionalId === null || o.profissionalId === prof) && sobrepoe(hora, o);
-  if (candidatas.length === 0) return ocupacoes.some((o) => afeta(o, null));
-  return candidatas.every((prof) => ocupacoes.some((o) => afeta(o, prof)));
-}
-
-export const horasOcupadas = (dataIso: string, candidatas: string[], ocupacoes: Ocupacao[]) =>
-  horariosDoDia(dataIso).filter((h) => horarioOcupado(h, candidatas, ocupacoes));
